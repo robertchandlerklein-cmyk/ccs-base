@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CC's Base",
-  description: "Chicago baseball streams",
+  title: "Swingin' with CC",
+  description: "Chicago baseball streams — Cubs & White Sox",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -36,7 +36,7 @@ export default function WatchPage() {
   return (
     <div className="watch-wrap">
       <div className="watch-bar">
-        <Link href="/" className="watch-back">← CC&apos;s Base</Link>
+        <Link href="/" className="watch-back">← Swingin&apos; with CC</Link>
         <div className="watch-title-text">{title}</div>
         {streams.length > 1 && (
           <div className="source-selector">
@@ -54,26 +54,23 @@ export default function WatchPage() {
       </div>
 
       {loading && (
-        <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#555", fontSize: "0.75rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+        <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", color:"#555", fontSize:"0.75rem", letterSpacing:"0.15em", textTransform:"uppercase" }}>
           Loading stream…
         </div>
       )}
-
       {!loading && active && (
         <iframe
           key={active.embedUrl}
           src={active.embedUrl}
-          className="watch-frame"
           allow="encrypted-media; fullscreen; picture-in-picture; autoplay"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
           sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-pointer-lock allow-presentation"
-          style={{ flex: 1, minHeight: "calc(100vh - 53px)" }}
+          style={{ flex:1, width:"100%", border:"none", display:"block", minHeight:"calc(100vh - 53px)" }}
         />
       )}
-
       {!loading && !active && (
-        <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#555", fontSize: "0.75rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+        <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", color:"#555", fontSize:"0.75rem", letterSpacing:"0.15em", textTransform:"uppercase" }}>
           No streams available
         </div>
       )}
