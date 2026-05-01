@@ -1,0 +1,458 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap");
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #141414;
+  --surface:     #1f1f1f;
+  --cubs-blue:   #0E3386;
+  --cubs-red:    #CC3433;
+  --cubs-light:  #1a4db5;
+  --sox-dark:    #18181b;
+  --sox-silver:  #C4CED4;
+  --sox-mid:     #888f96;
+  --text:        #FFFFFF;
+  --text2:       #B3B3B3;
+  --text3:       #737373;
+  --live:        #e50914;
+}
+
+html  { font-size: 14px; background: var(--bg); color: var(--text); }
+body  {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ═══════════════════════════════════════════
+   SPLASH SCREEN
+═══════════════════════════════════════════ */
+.splash {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transition: opacity 0.7s ease;
+}
+.splash.fading { opacity: 0; pointer-events: none; }
+
+.splash-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: splashReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-top {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cubs-blue);
+  text-shadow: 0 0 60px rgba(14, 51, 134, 0.6);
+  line-height: 1;
+}
+.splash-top em {
+  font-style: normal;
+  color: var(--cubs-red);
+}
+.splash-sub {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+  font-weight: 300;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.splash-bar {
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cubs-blue), var(--cubs-red));
+  border-radius: 2px;
+  margin-top: 16px;
+  animation: splashBar 1.6s ease forwards 0.3s;
+}
+
+@keyframes splashReveal {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes splashBar {
+  from { width: 0; }
+  to   { width: 180px; }
+}
+
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════ */
+.main {
+  min-height: 100vh;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.main.visible { opacity: 1; }
+
+/* ─── Header ───────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 20px 48px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: "Oswald", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+.logo span { color: var(--cubs-red); }
+
+.header-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+/* ─── Hero section ─────────────── */
+.hero {
+  padding: 0 48px 80px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 24px;
+  padding-top: 40px;
+}
+
+/* ─── Games grid ───────────────── */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+}
+
+/* ─── Game card ────────────────── */
+.card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+
+.card--cubs { background: linear-gradient(135deg, #06174a 0%, #0E3386 60%, #1a4db5 100%); }
+.card--sox  { background: linear-gradient(135deg, #0a0a0a 0%, #18181b 60%, #2a2a2a 100%); }
+
+.card-bg-stripe {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-repeating-linear-gradient: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 10px,
+    #fff 10px,
+    #fff 11px
+  );
+}
+
+.card-content {
+  position: absolute;
+  inset: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.team-label {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--live);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.upcoming-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+
+.card-matchup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.matchup-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.matchup-time {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+}
+
+.card-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+.card--cubs .watch-btn {
+  background: #fff;
+  color: var(--cubs-blue);
+}
+.card--cubs .watch-btn:hover {
+  background: rgba(255,255,255,0.88);
+}
+.card--sox .watch-btn {
+  background: var(--sox-silver);
+  color: #000;
+}
+.card--sox .watch-btn:hover {
+  background: #fff;
+}
+
+.stream-count {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+
+/* ─── Empty card ───────────────── */
+.card--empty {
+  background: #1a1a1a;
+  border: 1px dashed rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+.card--empty:hover {
+  transform: none;
+  box-shadow: none;
+}
+.no-game-text {
+  text-align: center;
+}
+.no-game-team {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+.no-game-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+
+/* ─── Skeleton / loading ────────── */
+.card--skeleton {
+  background: linear-gradient(90deg, #1f1f1f 25%, #2a2a2a 50%, #1f1f1f 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  cursor: default;
+}
+.card--skeleton:hover { transform: none; box-shadow: none; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Footer ───────────────────── */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   WATCH PAGE
+═══════════════════════════════════════════ */
+.watch-wrap {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.watch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: rgba(0,0,0,0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 16px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.watch-back {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+.watch-back:hover { color: #fff; }
+
+.watch-title-text {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.source-selector {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.src-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text3);
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+.src-btn:hover, .src-btn.active {
+  border-color: #fff;
+  color: #fff;
+}
+.src-btn.active {
+  background: rgba(255,255,255,0.1);
+}
+
+.watch-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  display: block;
+  min-height: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .header { padding: 16px 20px; }
+  .hero   { padding: 0 20px 60px; }
+  .footer { padding: 12px 20px; }
+  .games  { grid-template-columns: 1fr; }
+  .card-content { padding: 16px 18px; }
+  .watch-bar { padding: 10px 16px; }
+}
